@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be6f59722129eef44a95476129c1b91b, type: 3}
+  m_Name: Turn_Battle
+  m_EditorClassIdentifier: Assembly-CSharp::TurnConfig
+  turnType: 2
+  steps:
+  - stepId: 7
+    label: "\uC774\uB3D9 \uC2E4\uD589"
+  - stepId: 8
+    label: "\uC801 \uBC30\uD2C0 \uC2DC\uC791 \uD6A8\uACFC \uBC1C\uB3D9"
+  - stepId: 8
+    label: "\uC801 \uBC30\uD2C0 \uC2DC\uC791 \uD6A8\uACFC \uBC1C\uB3D9"
+  - stepId: 9
+    label: "\uC544\uAD70 \uBC30\uD2C0 \uC2DC\uC791 \uD6A8\uACFC \uBC1C\uB3D9"
+  - stepId: 10
+    label: "\uC544\uAD70 \uC2E0\uC18D \uD6A8\uACFC \uBC1C\uB3D9"
+  - stepId: 11
+    label: "\uC801 \uACF5\uAC1C \uD589\uB3D9 \uC0AC\uC6A9"
+  - stepId: 12
+    label: "\uC544\uAD70 \uCE74\uB4DC \uD6A8\uACFC \uBC1C\uB3D9"

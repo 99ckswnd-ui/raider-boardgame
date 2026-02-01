@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 088e0d56989ee3e4787faad99af41e16, type: 3}
+  m_Name: RoundSystem_Default
+  m_EditorClassIdentifier: Assembly-CSharp::RoundSystemConfig
+  turnsInOrder:
+  - {fileID: 11400000, guid: 52da87c1cbf3d2c4c969dbf655b4a8c6, type: 2}
+  - {fileID: 11400000, guid: f473a30f99a686143aa93e4e64c01e61, type: 2}
+  - {fileID: 11400000, guid: b60d5b1ee2a2a0a47a37f8565777081e, type: 2}
+  - {fileID: 11400000, guid: d8012d49a0e6e4541accda23f61274dc, type: 2}
