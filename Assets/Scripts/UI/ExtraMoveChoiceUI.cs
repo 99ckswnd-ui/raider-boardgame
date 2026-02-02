@@ -12,7 +12,6 @@ public class ExtraMoveChoiceUI : MonoBehaviour
 
     private StepExecutor _executor;
 
-    // 3번에서 TurnSequenceRunner가 executor 주입할 예정
     public void Bind(StepExecutor executor)
     {
         _executor = executor;
@@ -45,12 +44,12 @@ public class ExtraMoveChoiceUI : MonoBehaviour
     private void OnClickYes()
     {
         if (_executor == null) return;
-        _executor.SetExtraMoveChoice(true); // StepExecutor 수정분 사용 :contentReference[oaicite:0]{index=0}
+        _executor.SetExtraMoveChoice(true); 
     }
 
     private void OnClickNo()
     {
         if (_executor == null) return;
-        _executor.SetExtraMoveChoice(false); // StepExecutor 수정분 사용 :contentReference[oaicite:1]{index=1}
+        _executor.SetExtraMoveChoice(false);
     }
 }

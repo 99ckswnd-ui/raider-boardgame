@@ -2,57 +2,39 @@ using UnityEngine;
 
 public class BattleContext
 {
-    // ─────────────────────────
-    // 진행 상태
-    // ─────────────────────────
-    public int Round;            // 1..maxRounds
-    public int TurnIndexInRound; // 1..4 (턴시작/다이스/배틀/턴종료)
+  
+    public int Round; 
+    public int TurnIndexInRound; 
 
-    // ─────────────────────────
-    // 공용 자원(임시/확장 가능)
-    // ─────────────────────────
     public int SharedResource;
     public int RerollResourceLeft;
 
-    // ─────────────────────────
-    // 설정값 (전투 시작 시 GameConfig에서 세팅)
-    // ─────────────────────────
-    public int HeroesCount; // = gameConfig.heroesCount (현재 3)
-    public int DicePerHero; // = gameConfig.dicePerHero (현재 3)
+ 
+    public int HeroesCount; 
+    public int DicePerHero; 
 
-    // ─────────────────────────
-    // 보드/이동 (이동은 주사위와 무관한 독립 시스템)
-    // ─────────────────────────
-    public Vector2Int HeroBoardSize;       // = gameConfig.heroBoardSize
-    public Vector2Int[] HeroPositions;     // [heroIndex] => 좌표
-    public int[] MoveRangePerHero;         // [heroIndex] => 이동거리(기본 1, 효과로 변경 가능)
 
-    // ─────────────────────────
-    // 다이스(턴) 상태
-    // ─────────────────────────
-    public string RevealedEnemyAction; // 적 행동 공개(임시 텍스트)
-    public bool ExtraMoveChosen;       // 추가 이동 여부(이동을 1회 더 반복)
+    public Vector2Int HeroBoardSize;       
+    public Vector2Int[] HeroPositions;     
+    public int[] MoveRangePerHero;         
 
-    // 영웅별 주사위 결과: [heroIndex, dieIndex] => 1..6
+
+    public string RevealedEnemyAction; 
+    public bool ExtraMoveChosen;       
+
     public int[,] RevealedHeroDice;
 
-    // 영웅별 선택 주사위 2개: [heroIndex, 0 or 1] => dieIndex(0..DicePerHero-1)
     public int[,] SelectedDiceIndicesPerHero;
 
-    // (편의) 선택된 주사위 값 2개: [heroIndex, 0 or 1] => 1..6
+
     public int[,] SelectedDiceValuesPerHero;
 
-    // ─────────────────────────
-    // 턴종료(턴) 임시 상태(카운트다운 검증용)
-    // ─────────────────────────
-    public int[] HeroDefense;           // 영웅별 방어력(턴종료에 감소/제거 테스트용)
-    public int[] HeroBuffTurnsLeft;     // 영웅별 버프 남은 턴(임시)
-    public int[] HeroDebuffTurnsLeft;   // 영웅별 디버프 남은 턴(임시)
+
+    public int[] HeroDefense;           
+    public int[] HeroBuffTurnsLeft;     
+    public int[] HeroDebuffTurnsLeft;   
 
 
-    // ─────────────────────────
-    // 초기화
-    // ─────────────────────────
     public void InitFromConfig(GameConfig config)
     {
         HeroesCount = config != null ? config.heroesCount : 3;
@@ -60,7 +42,7 @@ public class BattleContext
 
         HeroBoardSize = config != null ? config.heroBoardSize : new Vector2Int(4, 5);
 
-        // 보드/이동
+  
         HeroPositions = new Vector2Int[HeroesCount];
         MoveRangePerHero = new int[HeroesCount];
 
@@ -68,7 +50,6 @@ public class BattleContext
         HeroBuffTurnsLeft = new int[HeroesCount];
         HeroDebuffTurnsLeft = new int[HeroesCount];
 
-        // 임시 초기값(원하면 0으로 둬도 됨)
         for (int h = 0; h < HeroesCount; h++)
         {
             HeroDefense[h] = 0;
@@ -77,15 +58,14 @@ public class BattleContext
         }
 
 
-        // 임시 시작 위치(겹치지 않게 배치)
-        // 예: (0,0), (1,0), (2,0) …
+
         for (int h = 0; h < HeroesCount; h++)
         {
             HeroPositions[h] = new Vector2Int(h, 0);
-            MoveRangePerHero[h] = 1; // 기본 이동 1칸
+            MoveRangePerHero[h] = 1; 
         }
 
-        // 다이스(턴)
+  
         RevealedHeroDice = new int[HeroesCount, DicePerHero];
         SelectedDiceIndicesPerHero = new int[HeroesCount, 2];
         SelectedDiceValuesPerHero = new int[HeroesCount, 2];
@@ -93,13 +73,13 @@ public class BattleContext
         ResetDiceTurnState();
     }
 
-    // 다이스(턴) 시작 시 호출 권장
+
     public void ResetDiceTurnState()
     {
         RevealedEnemyAction = string.Empty;
         ExtraMoveChosen = false;
 
-        // 주사위 결과 초기화
+
         if (RevealedHeroDice != null)
         {
             for (int h = 0; h < HeroesCount; h++)
@@ -111,7 +91,7 @@ public class BattleContext
             }
         }
 
-        // 선택 초기화
+
         if (SelectedDiceIndicesPerHero != null)
         {
             for (int h = 0; h < HeroesCount; h++)
@@ -125,9 +105,7 @@ public class BattleContext
         }
     }
 
-    // ─────────────────────────
-    // 디버그 유틸
-    // ─────────────────────────
+
     public string GetRevealedDiceDebugString()
     {
         if (RevealedHeroDice == null) return "(no dice)";

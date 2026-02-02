@@ -8,7 +8,7 @@ public class GameConfig : ScriptableObject
     public int heroesCount = 3;
 
     [Header("Dice")]
-    public int dicePerHero = 3;   // 영웅 1명당 주사위 개수
+    public int dicePerHero = 3;   
 
     [Header("Boards")]
     public Vector2Int heroBoardSize = new Vector2Int(4, 5);

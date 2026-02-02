@@ -26,35 +26,34 @@ public class TurnSequenceRunner : MonoBehaviour
     {
         if (roundSystem == null || roundSystem.turnsInOrder == null || roundSystem.turnsInOrder.Count == 0)
         {
-            Debug.LogError("RoundSystemConfig가 비어있습니다. roundSystem을 연결하고 turnsInOrder(4턴)를 설정하세요.");
+            Debug.LogError("RoundSystemConfig roundSystem turnsInOrder.");
             return;
         }
 
-        // (권장) 라운드가 4턴 고정이므로, 혹시 누락됐을 때 경고
+ 
         if (roundSystem.turnsInOrder.Count != 4)
         {
-            Debug.LogWarning($"turnsInOrder가 4개가 아닙니다. 현재: {roundSystem.turnsInOrder.Count}개 (턴시작/다이스/배틀/턴종료 순서 확인)");
+            Debug.LogWarning($"turnsInOrder {roundSystem.turnsInOrder.Count}");
+
         }
 
-        //  BattleContext는 InitFromConfig로 통일 (NullReference 방지의 핵심)
+
         ctx = new BattleContext();
         ctx.InitFromConfig(gameConfig);
 
         executor = new StepExecutor();
 
-        //  DiceSelection UI 연결
+
         if (diceSelectionUI != null)
         {
             diceSelectionUI.Bind(executor);
-            // 리롤 자원(1회) UI 갱신 연결
+
             executor.OnDiceTurnRerollResourceChanged += diceSelectionUI.SetRerollResource;
 
 
-            // 주사위 선택 단계 진입/종료 시 UI 표시/숨김
             executor.OnDiceTurnDiceChoiceRequested += diceSelectionUI.Show;
             executor.OnDiceTurnDiceChoiceResolved += diceSelectionUI.Hide;
 
-            // 주사위 굴림 결과가 공개되면 UI에 값 반영
             executor.OnDiceTurnSlotsRevealed += () =>
             {
                 for (int h = 0; h < ctx.HeroesCount; h++)
@@ -65,39 +64,34 @@ public class TurnSequenceRunner : MonoBehaviour
                     diceSelectionUI.SetDiceValues(h, v0, v1, v2);
                 }
 
-                // 리롤 자원 표시도 동기화(초기/리롤 후 공통)
                 diceSelectionUI.SetRerollResource(ctx.RerollResourceLeft);
             };
         }
         else
         {
-            Debug.LogWarning("[TurnSequenceRunner] diceSelectionUI가 연결되지 않았습니다.");
+            Debug.LogWarning("[TurnSequenceRunner] diceSelectionUI.");
         }
 
 
-        //  ExtraMoveChoice UI 연결
         if (extraMoveChoiceUI != null)
         {
             extraMoveChoiceUI.Bind(executor);
 
-            // StepExecutor가 선택 요청하면 UI 표시
             executor.OnDiceTurnExtraMoveChoiceRequested += extraMoveChoiceUI.Show;
 
-            // 선택 끝나면 UI 숨김
             executor.OnDiceTurnExtraMoveChoiceResolved += extraMoveChoiceUI.Hide;
         }
         else
         {
-            Debug.LogWarning("[TurnSequenceRunner] extraMoveChoiceUI가 연결되지 않았습니다.");
+            Debug.LogWarning("[TurnSequenceRunner] extraMoveChoiceUI");
         }
 
 
-        // 턴시작(턴) 훅 더미 연결
         executor.OnEnemyTurnStartEffects += () =>
-            Debug.Log("          -> (더미) 적 턴시작 효과들 실행됨");
+            Debug.Log("251");
 
         executor.OnAllyTurnStartEffects += () =>
-            Debug.Log("          -> (더미) 아군 턴시작 효과들 실행됨");
+            Debug.Log("125");
 
         StartCoroutine(RunBattle());
     }
@@ -105,16 +99,15 @@ public class TurnSequenceRunner : MonoBehaviour
 
     private IEnumerator RunBattle()
     {
-        Debug.Log("=== 전투 시작 ===");
+        Debug.Log("111");
 
         int maxRounds = gameConfig != null ? gameConfig.maxRounds : maxRoundsForTest;
 
         for (round = 1; round <= maxRounds; round++)
         {
             ctx.Round = round;
-            Debug.Log($"[Round {round}] 시작");
+            Debug.Log($"[Round {round}] 111");
 
-            // 1 라운드 = 4개의 턴(엑셀 용어 그대로)
             for (int i = 0; i < roundSystem.turnsInOrder.Count; i++)
             {
                 var turnConfig = roundSystem.turnsInOrder[i];
@@ -124,10 +117,10 @@ public class TurnSequenceRunner : MonoBehaviour
                 yield return Wait();
             }
 
-            Debug.Log($"[Round {round}] 종료");
+            Debug.Log($"[Round {round}] 333");
         }
 
-        Debug.Log("=== 전투 종료 ===");
+        Debug.Log("333");
     }
 
     private IEnumerator RunTurn(TurnConfig turnConfig, int turnIndexInRound)
@@ -136,7 +129,7 @@ public class TurnSequenceRunner : MonoBehaviour
 
         string turnName = GetTurnName(turnConfig.turnType);
 
-        Debug.Log($"    [{turnName}] 시작 (Round {ctx.Round} - {turnIndexInRound}/4)");
+        Debug.Log($"    [{turnName}] 1 (Round {ctx.Round} - {turnIndexInRound}/4)");
         yield return Wait();
 
         foreach (var step in turnConfig.steps)
@@ -148,13 +141,12 @@ public class TurnSequenceRunner : MonoBehaviour
             Debug.Log($"      - {label}");
             yield return Wait();
 
-            // 실제 처리
             yield return executor.ExecuteStep(ctx, step.stepId);
 
             yield return Wait();
         }
 
-        Debug.Log($"    [{turnName}] 종료");
+        Debug.Log($"    [{turnName}] 3");
         yield return Wait();
     }
 
@@ -162,10 +154,10 @@ public class TurnSequenceRunner : MonoBehaviour
     {
         return type switch
         {
-            TurnType.TurnStart => "턴시작(턴)",
-            TurnType.Dice => "다이스(턴)",
-            TurnType.Battle => "배틀(턴)",
-            TurnType.TurnEnd => "턴종료(턴)",
+            TurnType.TurnStart => "1",
+            TurnType.Dice => "2",
+            TurnType.Battle => "3",
+            TurnType.TurnEnd => "4",
             _ => type.ToString()
         };
     }
